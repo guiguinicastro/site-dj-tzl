@@ -1,0 +1,41 @@
+/* Estilos do formulário de contato — adicione <link rel="stylesheet" href="form.css"> depois do style.css */
+.contact-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+.contact-wrap .big{ font-family:var(--display); font-weight:400; font-size:clamp(26px,4vw,44px); line-height:1.15; margin:0 0 36px; }
+.contact-wrap .channels{ display:flex; flex-direction:column; gap:14px; }
+.contact-wrap .channels a{ font-size:15px; color:var(--fg-dim); border-bottom:1px solid transparent; padding-bottom:2px; align-self:flex-start; }
+.contact-wrap .channels a:hover{ color:#fff; border-color:var(--fg-dim); }
+.contact-wrap .channels .wa{ font-family:var(--display); font-size:18px; color:var(--fg); }
+
+.form-contato{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.form-contato .campo{ display:flex; flex-direction:column; gap:8px; }
+.form-contato .full{ grid-column:1 / -1; }
+.form-contato label{ font-size:12.5px; color:var(--fg-dim); }
+.form-contato input,
+.form-contato select,
+.form-contato textarea{
+  background:var(--bg-raised); border:1px solid var(--line); color:var(--fg);
+  font-family:var(--body); font-size:15px; padding:13px 14px; border-radius:0; width:100%;
+  transition:border-color .25s;
+}
+.form-contato textarea{ resize:vertical; min-height:120px; }
+.form-contato input:focus,
+.form-contato select:focus,
+.form-contato textarea:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+.form-contato input[type="date"]{ color-scheme:dark; }
+.form-contato .hp{ position:absolute; left:-9999px; height:0; overflow:hidden; }
+.form-contato button{
+  grid-column:1 / -1; justify-self:start; cursor:pointer;
+  background:var(--accent); color:#fff; border:0; padding:15px 30px;
+  font-family:var(--display); font-size:13px; transition:background .25s;
+}
+.form-contato button:hover{ background:#6d4ca0; }
+.form-contato button:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+
+.aviso{ padding:14px 16px; margin:0 0 22px; font-size:14px; line-height:1.5; border:1px solid var(--line); }
+.aviso.ok{ border-color:#3f8a62; color:#a9e0c1; background:rgba(63,138,98,.1); }
+.aviso.erro{ border-color:#a04b5b; color:#f0b3be; background:rgba(160,75,91,.1); }
+
+@media (max-width:860px){
+  .contact-wrap{ grid-template-columns:1fr; gap:40px; }
+  .form-contato{ grid-template-columns:1fr; }
+}
